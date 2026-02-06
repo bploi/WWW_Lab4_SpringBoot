@@ -1,0 +1,33 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Subject Form</title>
+</head>
+<body>
+<h2 th:text="${subject.id == null ? 'New Subject' : 'Edit Subject'}"></h2>
+
+<form th:action="@{${subject.id == null ? '/subjects/save' : '/subjects/update'}}" method="post">
+    <input type="hidden" name="id" th:value="${subject.id}">
+
+    <p>
+        Code:
+        <input type="text" name="code" th:value="${subject.code}" required>
+    </p>
+
+    <p>
+        Name:
+        <input type="text" name="name" th:value="${subject.name}" required>
+    </p>
+
+    <p>
+        Credits:
+        <input type="number" name="credits" th:value="${subject.credits}" min="1" required>
+    </p>
+
+    <button type="submit">Save</button>
+    <a href="/subjects">Cancel</a>
+</form>
+
+</body>
+</html>

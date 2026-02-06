@@ -1,0 +1,44 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Subjects</title>
+</head>
+<body>
+<h2>Subjects</h2>
+
+<form method="get" action="/subjects">
+    <input type="text" name="q" placeholder="Search name/code" th:value="${q}">
+    <button type="submit">Search</button>
+    <a href="/subjects">Clear</a>
+</form>
+
+<p><a href="/subjects/new">+ New Subject</a> | <a href="/">Home</a></p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th><th>Code</th><th>Name</th><th>Credits</th><th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(subjects)}">
+        <td colspan="5">No data</td>
+    </tr>
+    <tr th:each="x : ${subjects}">
+        <td th:text="${x.id}"></td>
+        <td th:text="${x.code}"></td>
+        <td th:text="${x.name}"></td>
+        <td th:text="${x.credits}"></td>
+        <td>
+            <a th:href="@{/subjects/edit/{id}(id=${x.id})}">Edit</a>
+            |
+            <a th:href="@{/subjects/delete/{id}(id=${x.id})}"
+               onclick="return confirm('Delete this subject?')">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

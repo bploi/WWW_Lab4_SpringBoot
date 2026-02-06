@@ -1,0 +1,46 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Students</title>
+</head>
+<body>
+<h2>Students</h2>
+
+<form method="get" action="/students">
+    <input type="text" name="q" placeholder="Search name/email" th:value="${q}">
+    <button type="submit">Search</button>
+    <a href="/students">Clear</a>
+</form>
+
+<p><a href="/students/new">+ New Student</a> | <a href="/">Home</a></p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Age</th><th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(students)}">
+        <td colspan="5">No data</td>
+    </tr>
+    <tr th:each="s : ${students}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.email}"></td>
+        <td th:text="${s.age}"></td>
+        <td>
+            <a th:href="@{/students/edit/{id}(id=${s.id})}">Edit</a>
+            |
+            <a th:href="@{/students/delete/{id}(id=${s.id})}"
+               onclick="return confirm('Delete this student?')">Delete</a>
+            |
+            <a th:href="@{/enroll(studentId=${s.id})}">Enroll</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

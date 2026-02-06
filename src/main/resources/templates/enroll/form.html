@@ -1,0 +1,72 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Enroll</title>
+</head>
+<body>
+<h2>Enroll Subjects</h2>
+<p><a href="/">Home</a> | <a href="/students">Students</a> | <a href="/subjects">Subjects</a></p>
+
+<!-- Chọn sinh viên -->
+<form method="get" action="/enroll">
+    <label>Student: </label>
+    <select name="studentId" required>
+        <option value="">-- choose --</option>
+        <option th:each="s: ${students}"
+                th:value="${s.id}"
+                th:selected="${studentId != null and s.id == studentId}"
+                th:text="${s.name + ' (' + s.email + ')'}"></option>
+    </select>
+    <button type="submit">View</button>
+</form>
+
+<div th:if="${studentId != null}">
+    <hr/>
+
+    <!-- Đăng ký môn -->
+    <h3>Register a Subject</h3>
+    <form method="post" action="/enroll/add">
+        <input type="hidden" name="studentId" th:value="${studentId}">
+        <label>Subject: </label>
+        <select name="subjectId" required>
+            <option value="">-- choose --</option>
+            <option th:each="sub: ${subjects}"
+                    th:value="${sub.id}"
+                    th:text="${sub.code + ' - ' + sub.name}"></option>
+        </select>
+        <button type="submit">Enroll</button>
+    </form>
+
+    <hr/>
+
+    <!-- Danh sách đã đăng ký -->
+    <h3>Enrolled Subjects</h3>
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+        <tr>
+            <th>Code</th><th>Name</th><th>Credits</th><th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(enrolled)}">
+            <td colspan="4">No enrolled subjects</td>
+        </tr>
+        <tr th:each="e : ${enrolled}">
+            <td th:text="${e.subject.code}"></td>
+            <td th:text="${e.subject.name}"></td>
+            <td th:text="${e.subject.credits}"></td>
+            <td>
+                <form method="post" action="/enroll/remove" style="display:inline">
+                    <input type="hidden" name="studentId" th:value="${studentId}">
+                    <input type="hidden" name="subjectId" th:value="${e.subject.id}">
+                    <button type="submit" onclick="return confirm('Remove this enrollment?')">Remove</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
